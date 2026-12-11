@@ -8,6 +8,10 @@ int main() {
     
     gTradingEngine.startUp();
 
+    gTradingEngine.loadStrategies();
+
+    gTradingEngine.startThreads();
+
     // for(int i = 0; i < TRADE_WTHREADS - 1; i++){
     //     threads.emplace_back(&TradingEngine::run, &gTradingEngine, i);
     //     pin_thread_to_core(threads[i], i);

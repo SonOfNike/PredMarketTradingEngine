@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../PredMarketUtils/enums_typedef.h"
+#include "Utils/enums_typedef.h"
 
 class IndexManager{
 
@@ -12,11 +12,11 @@ class IndexManager{
 
     int64_t expiration_time;
 
-    symbolID min;
-    symbolID max;
+    SymbolId min;
+    SymbolId max;
 
-    std::array<NQManager> m_nq_managers;
-    std::array<SPManager> m_sp_managers;
+    // std::array<NQManager> m_nq_managers;
+    // std::array<SPManager> m_sp_managers;
 
     void notifyNQMans();
     void notifySPMans();

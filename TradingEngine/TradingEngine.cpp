@@ -4,10 +4,25 @@
 void TradingEngine::startUp(){
     mSymIDManager = SymbolIDManager::getInstance();
     mQueueManager = QueueManager::getInstance();
+    mLogManager = LogManager::getInstance();
+    mMassiveMDManager = MassiveMDManager::getInstance();
+    mKalshiRequestManager = KalshiRequestManager::getInstance();
+    mKalshiMDManager = KalshiMDManager::getInstance();
     // mTimeManager = TimeManager::getInstance();
+
+    const std::string WS_URI = "wss://external-api-ws.kalshi.com/trade-api/ws/v2";
+    const std::string ACCESS_KEY = "5ceeecd1-df90-49a9-b8d6-4e493748c95c";
+    const std::string PRIVATE_KEY_PATH = "/home/git_repos/predictionMarkets/PredMarketMD/kalshi_private_key.pem";
 
     mSymIDManager->startUp();
     mQueueManager->startUp();
+    mLogManager->startUp();
+    mMassiveMDManager->startUp();
+    mKalshiRequestManager->startUp(ACCESS_KEY,
+            PRIVATE_KEY_PATH,
+            "https://external-api.kalshi.com");
+    mKalshiMDManager->startUp(ACCESS_KEY,
+            PRIVATE_KEY_PATH);
     // mRMManager->startUp();
     // mTimeManager->startUp();
 
@@ -17,17 +32,36 @@ void TradingEngine::startUp(){
 void TradingEngine::shutDown(){
     // mShmemManager->shutDown();
     // mRMManager->shutDown();
+    mKalshiRequestManager->shutDown();
+    mMassiveMDManager->shutDown();
+    mLogManager->shutDown();
     mQueueManager->shutDown();
     mSymIDManager->shutDown();
     // mTimeManager->shutDown();
 
     // delete mShmemManager;
     // delete mRMManager;
+    delete mKalshiRequestManager;
+    delete mMassiveMDManager;
+    delete mLogManager;
     delete mQueueManager;
     delete mSymIDManager;
     // delete mTimeManager;
 }
 
+void TradingEngine::startThreads(){
+
+    const std::string WS_URI = "wss://external-api-ws.kalshi.com/trade-api/ws/v2";
+    
+    std::thread t1(&LogManager::run, mLogManager);
+    std::thread t2(&MassiveMDManager::connect, mMassiveMDManager);
+    std::thread t3(&KalshiRequestManager::run, mKalshiRequestManager);
+    std::thread t4(&KalshiMDManager::connect, mKalshiMDManager, WS_URI);
+}
+
+void TradingEngine::loadStrategies(){
+    
+}
 // void TradingEngine::run(const int& index){
 //     while(true){
 

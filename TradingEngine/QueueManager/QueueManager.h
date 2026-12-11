@@ -29,6 +29,12 @@ private:
 public:
     
     static QueueManager* getInstance();
+
+    MassiveMDQueue* getMassiveMDQueue();
+    KalshiMDQueue* getKalshiMDQueue();
+    LogQueue* getLogQueue();
+    RequestQueue* getRequestQueue();
+    ErrorQueue* getErrorQueue();
     void startUp();
     void shutDown();
 };
