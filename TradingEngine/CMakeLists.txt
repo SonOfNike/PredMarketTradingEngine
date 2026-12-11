@@ -18,7 +18,7 @@ add_executable(TradingEngine
     MassiveMDManager/MassiveMDProcessor.cpp
     KalshiRequestManager/KalshiRequestManager.cpp
     KalshiMessageManagers/KalshiMDManager.cpp
-    IndexManager.cpp
+    IndexContractTrading/IndexManager.cpp
     ../../Utils/pin_thread_functions.cpp
     ../../Utils/simdjson/simdjson.cpp)
 

@@ -6,7 +6,7 @@
 #include "MassiveMDManager/MassiveMDManager.h"
 #include "KalshiRequestManager/KalshiRequestManager.h"
 #include "KalshiMessageManagers/KalshiMDManager.h"
-#include "IndexManager.h"
+#include "IndexContractTrading/IndexManager.h"
 #include <vector>
 
 
