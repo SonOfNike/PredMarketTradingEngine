@@ -34,7 +34,12 @@ public:
     KalshiMDQueue* getKalshiMDQueue();
     LogQueue* getLogQueue();
     RequestQueue* getRequestQueue();
+    ResponseQueue* getResponseQueue();
     ErrorQueue* getErrorQueue();
+
+    bool gotMassiveMD(ValUpdate& newValUp, const int32_t& read_index);
+    bool gotResponse(OrderResponse& newResponse, const int32_t read_index);
+    bool gotError(OrderResponse& newResponse, const int32_t read_index);
     void startUp();
     void shutDown();
 };

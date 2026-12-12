@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../Utils/enums_typedef.h"
+#include "../QueueManager/QueueManager.h"
 
 class IndexManager{
 
@@ -11,6 +12,15 @@ class IndexManager{
     Price vix1d_price;
 
     int64_t expiration_time;
+
+    QueueManager* mQueueManager = nullptr;
+
+    int32_t error_read_index = 0;
+    int32_t response_read_index = 0;
+    int32_t massive_md_read_index = 0;
+
+    ValUpdate currentValUpdate;
+    OrderResponse currentKalshiResponse;
 
     SymbolId min;
     SymbolId max;
@@ -23,8 +33,15 @@ class IndexManager{
 
 public:
 
+    void startUp();
+
+    void run();
+    void processMassiveMD();
+    void processKalshiResponse();
+    void processKalshiError();
+    void processKalshiMD();
+
     void registerNQMan();
     void registerSPMan();
-
 
 };

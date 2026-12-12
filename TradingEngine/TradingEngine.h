@@ -6,6 +6,7 @@
 #include "MassiveMDManager/MassiveMDManager.h"
 #include "KalshiRequestManager/KalshiRequestManager.h"
 #include "KalshiMessageManagers/KalshiMDManager.h"
+#include "KalshiMessageManagers/KalshiResponseManager.h"
 #include "IndexContractTrading/IndexManager.h"
 #include <vector>
 
@@ -19,6 +20,7 @@ class TradingEngine {
     MassiveMDManager* mMassiveMDManager = nullptr;
     KalshiRequestManager* mKalshiRequestManager = nullptr;
     KalshiMDManager* mKalshiMDManager = nullptr;
+    KalshiResponseManager* mKalshiResponseManager = nullptr;
     // TimeManager* mTimeManager;
 
     // MDupdate    currentMD[5];

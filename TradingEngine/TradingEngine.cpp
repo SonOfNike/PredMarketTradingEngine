@@ -8,6 +8,7 @@ void TradingEngine::startUp(){
     mMassiveMDManager = MassiveMDManager::getInstance();
     mKalshiRequestManager = KalshiRequestManager::getInstance();
     mKalshiMDManager = KalshiMDManager::getInstance();
+    mKalshiResponseManager = KalshiResponseManager::getInstance();
     // mTimeManager = TimeManager::getInstance();
 
     const std::string WS_URI = "wss://external-api-ws.kalshi.com/trade-api/ws/v2";
@@ -23,6 +24,8 @@ void TradingEngine::startUp(){
             "https://external-api.kalshi.com");
     mKalshiMDManager->startUp(ACCESS_KEY,
             PRIVATE_KEY_PATH);
+    mKalshiResponseManager->startUp(ACCESS_KEY,
+            PRIVATE_KEY_PATH);
     // mRMManager->startUp();
     // mTimeManager->startUp();
 
@@ -32,6 +35,7 @@ void TradingEngine::startUp(){
 void TradingEngine::shutDown(){
     // mShmemManager->shutDown();
     // mRMManager->shutDown();
+    mKalshiResponseManager->shutDown();
     mKalshiRequestManager->shutDown();
     mMassiveMDManager->shutDown();
     mLogManager->shutDown();
@@ -41,6 +45,7 @@ void TradingEngine::shutDown(){
 
     // delete mShmemManager;
     // delete mRMManager;
+    delete mKalshiResponseManager;
     delete mKalshiRequestManager;
     delete mMassiveMDManager;
     delete mLogManager;
@@ -52,11 +57,13 @@ void TradingEngine::shutDown(){
 void TradingEngine::startThreads(){
 
     const std::string WS_URI = "wss://external-api-ws.kalshi.com/trade-api/ws/v2";
+    const std::string RM_URI = "wss://user-ws.kalshi.com/trade-api/ws/v2";
     
     std::thread t1(&LogManager::run, mLogManager);
     std::thread t2(&MassiveMDManager::connect, mMassiveMDManager);
     std::thread t3(&KalshiRequestManager::run, mKalshiRequestManager);
     std::thread t4(&KalshiMDManager::connect, mKalshiMDManager, WS_URI);
+    std::thread t5(&KalshiResponseManager::connect, mKalshiResponseManager, RM_URI);
 }
 
 void TradingEngine::loadStrategies(){

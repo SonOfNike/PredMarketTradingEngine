@@ -13,19 +13,14 @@
 #include "../Utils/KalshiMDQueue.h"
 #include "../SymbolIDManager/SymbolIDManager.h"
 
+#include "KalshiSigner.h"
+
 using client = websocketpp::client<websocketpp::config::asio_tls_client>;
 using websocketpp::connection_hdl;
 
 // ============================================================================
 // OpenSSL RSA-PSS Signer for Kalshi Authentication
 // ============================================================================
-class KalshiSigner {
-public:
-    static std::string sign_rsa_pss(const std::string& pem_path, const std::string& payload);
-
-private:
-    static std::string base64_encode(const unsigned char* input, size_t length);
-};
 
 // ============================================================================
 // Kalshi WebSocket Client
